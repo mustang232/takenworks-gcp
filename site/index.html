@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Takenworks Nucleus</title>
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --bg-accent: #eef6ff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --text: #132238;
+      --muted: #4b6079;
+      --border: rgba(19, 34, 56, 0.09);
+      --sky: #0ea5e9;
+      --coral: #ff6b4a;
+      --mint: #10b981;
+      --violet: #7c3aed;
+      --amber: #f59e0b;
+      --shadow: 0 18px 45px rgba(19, 34, 56, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.16), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(255, 107, 74, 0.14), transparent 32%),
+        radial-gradient(circle at 75% 84%, rgba(16, 185, 129, 0.14), transparent 36%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 55%, var(--bg-accent) 100%);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .nucleus-logo {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 12px 24px rgba(14, 165, 233, 0.18));
+    }
+
+    .orbit {
+      transform-origin: 60px 60px;
+      animation: spin 16s linear infinite;
+    }
+    .orbit-rev {
+      transform-origin: 60px 60px;
+      animation: spin-rev 22s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-rev {
+      to { transform: rotate(-360deg); }
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: 0 6px 18px rgba(19, 34, 56, 0.05);
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(120deg, #0f172a 0%, #0284c7 52%, #ff6b4a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 55px rgba(19, 34, 56, 0.12);
+      border-color: rgba(14, 165, 233, 0.35);
+    }
+
+    .card-art {
+      height: 132px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+      overflow: hidden;
+    }
+
+    .art-whit { background: linear-gradient(135deg, #fff1eb 0%, #ffe0d6 100%); }
+    .art-games { background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%); }
+    .art-books { background: linear-gradient(135deg, #ecfdf5 0%, #ede9fe 100%); }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-aws { background: rgba(255, 107, 74, 0.13); color: #c2410c; }
+    .tag-games { background: rgba(14, 165, 233, 0.13); color: #0369a1; }
+    .tag-books { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
+
+    .card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.45rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { transform: scale(1.02); filter: brightness(1.04); }
+
+    .btn-whit { background: linear-gradient(135deg, #ff6b4a, #f59e0b); color: #ffffff; }
+    .btn-games { background: linear-gradient(135deg, #0ea5e9, #3b82f6); color: #ffffff; }
+    .btn-books { background: linear-gradient(135deg, #7c3aed, #10b981); color: #ffffff; }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.9rem 1.4rem;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+      font-weight: 600;
+      transition: transform 0.25s ease;
+      z-index: 50;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg class="nucleus-logo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+        <g class="orbit">
+          <ellipse cx="60" cy="60" rx="42" ry="18" stroke="#0EA5E9" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="102" cy="60" r="5.5" fill="#FF6B4A"/>
+        </g>
+        <g class="orbit-rev">
+          <ellipse cx="60" cy="60" rx="18" ry="42" transform="rotate(35 60 60)" stroke="#10B981" stroke-width="3"/>
+          <circle cx="60" cy="18" r="5.5" fill="#7C3AED"/>
+        </g>
+        <circle cx="60" cy="60" r="14" fill="url(#coreGrad)"/>
+        <defs>
+          <linearGradient id="coreGrad" x1="46" y1="46" x2="74" y2="74">
+            <stop offset="0%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#FF6B4A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="badge-pill">
+        <span class="dot" id="health-dot"></span>
+        <span id="health-text">Takenworks Nucleus · GCP us-central1</span>
+      </div>
+
+      <h1>Takenworks Nucleus</h1>
+      <p class="subtitle">
+        Welcome to the bright, central launchpad for Takenworks experiments — party games,
+        interactive worlds, and noir-fantasy stories across AWS, GCP, and the homelab.
+      </p>
+    </header>
+
+    <main class="grid">
+      <!-- Card 1: Takenworks WHIT -->
+      <article class="card">
+        <div class="card-art art-whit">
+          <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+            <rect x="16" y="18" width="74" height="52" rx="14" fill="#FFFFFF" stroke="#FB923C" stroke-width="3"/>
+            <path d="M36 70L28 84L48 70" fill="#FFFFFF" stroke="#FB923C" stroke-width="3" stroke-linejoin="round"/>
+            <text x="53" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#EA580C">?!?</text>
+            <circle cx="108" cy="34" r="16" fill="#FF6B4A"/>
+            <path d="M102 34H114M108 28V40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="106" cy="70" r="10" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-aws">AWS · us-east-2</span>
+        <h2>Takenworks WHIT</h2>
+        <p>
+          <em>What the Hell Is That?</em> — a fast, chaotic multiplayer WikiHow comedy party game
+          with Classic, Real Answers, Fill in the Blank, Time Limit Rush, and Endless Party modes.
+        </p>
+        <a class="btn btn-whit" href="http://whit.takenworks.com" target="_blank" rel="noopener">
+          Launch WHIT &rarr;
+        </a>
+      </article>
+
+      <!-- Card 2: Takenworks Games -->
+      <article class="card">
+        <div class="card-art art-games">
+          <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+            <rect x="24" y="28" width="92" height="48" rx="24" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
+            <path d="M46 44V60M38 52H54" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="92" cy="46" r="5" fill="#FF6B4A"/>
+            <circle cx="102" cy="56" r="5" fill="#10B981"/>
+            <circle cx="82" cy="56" r="5" fill="#F59E0B"/>
+            <circle cx="92" cy="66" r="5" fill="#7C3AED"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-games">Arcade · Coming Soon</span>
+        <h2>Takenworks Games</h2>
+        <p>
+          The playful Takenworks arcade &amp; multiplayer sandbox — home for browser-based prototypes,
+          city-building experiments, and weekend game jams.
+        </p>
+        <button class="btn btn-games" type="button" onclick="showPlaceholder('Takenworks Games')">
+          Preview Games Hub &rarr;
+        </button>
+      </article>
+
+      <!-- Card 3: Takenworks Books -->
+      <article class="card">
+        <div class="card-art art-books">
+          <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+            <path d="M26 24C42 20 58 24 70 32C82 24 98 20 114 24V78C98 74 82 78 70 84C58 78 42 74 26 78V24Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M70 32V84" stroke="#7C3AED" stroke-width="3"/>
+            <path d="M38 40H58M38 50H56M82 40H102M82 50H98" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="108" cy="22" r="8" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-books">Fiction · Coming Soon</span>
+        <h2>Takenworks Books</h2>
+        <p>
+          Noir-fantasy murder-mystery fiction — featuring <em>Quiet in the Spire</em> on Hive World
+          Vespera IX, following Sera Vane and Cassian Krell through paranormal intrigue and dry banter.
+        </p>
+        <button class="btn btn-books" type="button" onclick="showPlaceholder('Takenworks Books')">
+          Read Preview &rarr;
+        </button>
+      </article>
+    </main>
+
+    <footer>
+      Served by NGINX on GCP Always Free (<code>e2-micro</code> · <code>us-central1</code>) · Connected via WireGuard
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showPlaceholder(name) {
+      const toast = document.getElementById('toast');
+      toast.textContent = name + ' public portal is coming soon — placeholder link active!';
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    fetch('/healthz').then(r => {
+      if (r.ok) {
+        document.getElementById('health-text').textContent = 'Takenworks Nucleus · Online';
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+
+# Install NGINX and WireGuard if not already present
+PACKAGES=()
+if ! command -v nginx >/dev/null 2>&1; then
+  PACKAGES+=(nginx)
+fi
+if ! command -v wg >/dev/null 2>&1; then
+  PACKAGES+=(wireguard wireguard-tools)
+fi
+
+if [ "$${#PACKAGES[@]}" -gt 0 ]; then
+  apt-get update -y
+  apt-get install -y "$${PACKAGES[@]}"
+fi
+
+# Deploy rendered NGINX site configuration
+echo "${nginx_site_conf_b64}" | base64 -d > /etc/nginx/sites-available/default
+ln -sf /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
+
+# Deploy static Takenworks Nucleus site
+mkdir -p /var/www/html
+echo "${index_html_b64}" | base64 -d > /var/www/html/index.html
+
+# Validate config and start/reload NGINX
+nginx -t
+systemctl enable nginx
+systemctl restart nginx
+
+# Configure WireGuard tunnel to nomad3 if credentials were provided
+if [ -n "${wg_config_b64}" ]; then
+  mkdir -p /etc/wireguard
+  chmod 700 /etc/wireguard
+  echo "${wg_config_b64}" | base64 -d > /etc/wireguard/wg0.conf
+  chmod 600 /etc/wireguard/wg0.conf
+  systemctl enable wg-quick@wg0
+  systemctl restart wg-quick@wg0 || true
+fi

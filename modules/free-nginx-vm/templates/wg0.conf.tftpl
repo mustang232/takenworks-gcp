@@ -1,0 +1,13 @@
+[Interface]
+PrivateKey = ${private_key}
+Address = ${address}
+MTU = 1420
+
+[Peer]
+PublicKey = ${peer_public_key}
+%{ if preshared_key != "" ~}
+PresharedKey = ${preshared_key}
+%{ endif ~}
+Endpoint = ${peer_endpoint}
+AllowedIPs = ${allowed_ips}
+PersistentKeepalive = 25

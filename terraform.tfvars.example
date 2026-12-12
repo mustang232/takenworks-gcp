@@ -1,0 +1,16 @@
+project_id                = "project-e42e9b0e-0408-466d-a83"
+region                    = "us-central1"
+zone                      = "us-central1-a"
+instance_name             = "free-nginx-vm"
+boot_disk_size_gb         = 30
+assign_public_ip          = true
+network_tier              = "STANDARD"
+server_name               = "_"
+upstream_proxy_url        = ""
+wireguard_address         = "10.88.0.6/24"
+wireguard_peer_public_key = "40vgrCkvZl1xrdx9zBfZ3phT5Tyw7kWY3vOHg8M5PWI="
+wireguard_peer_endpoint   = "99.9.42.196:51820"
+wireguard_allowed_ips     = "10.88.0.0/24, 192.168.1.0/24"
+# Set these in your local terraform.tfvars (never commit):
+# wireguard_private_key   = "<from nomad3-wg-con:/opt/wireguard-vpn/clients/gcp-free-nginx.key>"
+# wireguard_preshared_key = "<from nomad3-wg-con:/opt/wireguard-vpn/clients/gcp-free-nginx.psk>"
