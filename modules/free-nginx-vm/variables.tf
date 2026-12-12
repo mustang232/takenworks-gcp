@@ -146,9 +146,21 @@ variable "wireguard_allowed_ips" {
 }
 
 variable "upstream_proxy_url" {
-  description = "Optional upstream URL to reverse-proxy (e.g., http://127.0.0.1:8080). Leave empty to serve static files."
+  description = "Optional upstream URL to reverse-proxy at /; leave empty to serve static files."
   type        = string
   default     = ""
+}
+
+variable "city_upstream_url" {
+  description = "Upstream URL for Takenworks City reverse-proxied at /city/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.56"
+}
+
+variable "whit_upstream_url" {
+  description = "Upstream URL for Takenworks WHIT reverse-proxied at /whit/ (AWS)."
+  type        = string
+  default     = "http://3.140.114.96"
 }
 
 variable "enable_gzip" {

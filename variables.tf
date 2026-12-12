@@ -63,6 +63,18 @@ variable "upstream_proxy_url" {
   default     = ""
 }
 
+variable "city_upstream_url" {
+  description = "Upstream URL for Takenworks City reverse-proxied at /city/."
+  type        = string
+  default     = "http://192.168.1.56"
+}
+
+variable "whit_upstream_url" {
+  description = "Upstream URL for Takenworks WHIT reverse-proxied at /whit/."
+  type        = string
+  default     = "http://3.140.114.96"
+}
+
 variable "wireguard_private_key" {
   description = "WireGuard private key for this VM."
   type        = string

@@ -16,6 +16,8 @@ locals {
   nginx_site_conf = templatefile("${path.module}/templates/nginx-site.conf.tftpl", {
     server_name        = var.server_name
     upstream_proxy_url = var.upstream_proxy_url
+    city_upstream_url  = var.city_upstream_url
+    whit_upstream_url  = var.whit_upstream_url
     enable_gzip        = var.enable_gzip
   })
 

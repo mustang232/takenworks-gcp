@@ -29,6 +29,8 @@ module "free_nginx_vm" {
   server_name               = var.server_name
   index_html_content        = file("${path.module}/site/index.html")
   upstream_proxy_url        = var.upstream_proxy_url
+  city_upstream_url         = var.city_upstream_url
+  whit_upstream_url         = var.whit_upstream_url
   wireguard_private_key     = var.wireguard_private_key
   wireguard_preshared_key   = var.wireguard_preshared_key
   wireguard_address         = var.wireguard_address
