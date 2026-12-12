@@ -54,7 +54,7 @@ variable "ssh_source_ranges" {
 variable "server_name" {
   description = "NGINX server_name directive."
   type        = string
-  default     = "_"
+  default     = "takenworks.com www.takenworks.com gcp.takenworks.com nucleus.takenworks.com free-nginx-vm.takenworks.com _"
 }
 
 variable "upstream_proxy_url" {
