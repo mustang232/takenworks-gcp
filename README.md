@@ -41,7 +41,7 @@ Terraform infrastructure and static hub (**Takenworks Nucleus**) for Google Clou
 - **Terraform Module:** [`modules/free-nginx-vm/`](modules/free-nginx-vm/)
   - Provisions `free-nginx-vm` (`e2-micro`, Debian 12, `30 GB pd-standard`, Shielded VM enabled, OS Login enabled).
   - Configures VPC firewall rules for HTTP (`80`), HTTPS (`443`), and IAP-only SSH (`22` from `35.235.240.0/20`).
-  - Installs **NGINX** and deploys the **Takenworks Nucleus** static hub ([`site/index.html`](site/index.html)) with `/healthz` health check, reverse-proxying **`/city`** (`takenworks.com/city` → `http://192.168.1.56/` over WireGuard) and **`/whit`** (`takenworks.com/whit` → `http://3.140.114.96/` on AWS).
+  - Installs **NGINX** and deploys the **Takenworks Nucleus** static hub ([`site/index.html`](site/index.html)) and **Games Nucleon** ([`site/games.html`](site/games.html)) with `/healthz` health check, reverse-proxying **`/city`** (`takenworks.com/city` → `http://192.168.1.56/` over WireGuard), **`/whit`** (`takenworks.com/whit` → `http://3.140.114.96/` on AWS), **`/games-hub`** (`http://192.168.1.63/`), **`/doom`** (`http://192.168.1.64/`), and **`/books`** (`takenworks.com/books` → `http://192.168.1.65/` over WireGuard).
   - Installs **WireGuard** (`wireguard`, `wireguard-tools`) and configures `wg0` (`10.88.0.6/24`) peered with `nomad3-wg-con` (`10.88.0.1/24` on UDP `51820`), routing `10.88.0.0/24` and `192.168.1.0/24` over the tunnel while keeping public HTTP/SSH on the default interface.
 
 ---
