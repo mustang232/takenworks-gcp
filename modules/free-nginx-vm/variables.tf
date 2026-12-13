@@ -181,6 +181,12 @@ variable "games_upstream_url" {
   default     = "http://192.168.1.63"
 }
 
+variable "books_upstream_url" {
+  description = "Upstream URL for Takenworks Books reverse-proxied at /books/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.65"
+}
+
 variable "enable_gzip" {
   description = "Enable gzip compression in NGINX."
   type        = bool

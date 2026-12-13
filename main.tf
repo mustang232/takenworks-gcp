@@ -34,6 +34,7 @@ module "free_nginx_vm" {
   whit_upstream_url         = var.whit_upstream_url
   doom_upstream_url         = var.doom_upstream_url
   games_upstream_url        = var.games_upstream_url
+  books_upstream_url        = var.books_upstream_url
   wireguard_private_key     = var.wireguard_private_key
   wireguard_preshared_key   = var.wireguard_preshared_key
   wireguard_address         = var.wireguard_address

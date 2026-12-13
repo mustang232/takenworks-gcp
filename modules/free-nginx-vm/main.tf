@@ -20,6 +20,7 @@ locals {
     whit_upstream_url  = var.whit_upstream_url
     doom_upstream_url  = var.doom_upstream_url
     games_upstream_url = var.games_upstream_url
+    books_upstream_url = var.books_upstream_url
     enable_gzip        = var.enable_gzip
   })
 

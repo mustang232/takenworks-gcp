@@ -87,6 +87,12 @@ variable "games_upstream_url" {
   default     = "http://192.168.1.63"
 }
 
+variable "books_upstream_url" {
+  description = "Upstream URL for Takenworks Books reverse-proxied at /books/."
+  type        = string
+  default     = "http://192.168.1.65"
+}
+
 variable "wireguard_private_key" {
   description = "WireGuard private key for this VM."
   type        = string
