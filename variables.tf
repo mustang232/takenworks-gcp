@@ -75,6 +75,18 @@ variable "whit_upstream_url" {
   default     = "http://3.140.114.96"
 }
 
+variable "doom_upstream_url" {
+  description = "Upstream URL for DOOM Arcade reverse-proxied at /doom/."
+  type        = string
+  default     = "http://192.168.1.64"
+}
+
+variable "games_upstream_url" {
+  description = "Upstream URL for TakenWorks Games Hub reverse-proxied at /games-hub/."
+  type        = string
+  default     = "http://192.168.1.63"
+}
+
 variable "wireguard_private_key" {
   description = "WireGuard private key for this VM."
   type        = string

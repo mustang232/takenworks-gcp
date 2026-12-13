@@ -9,6 +9,8 @@ server_name               = "takenworks.com www.takenworks.com gcp.takenworks.co
 upstream_proxy_url        = ""
 city_upstream_url         = "http://192.168.1.56"
 whit_upstream_url         = "http://3.140.114.96"
+doom_upstream_url         = "http://192.168.1.64"
+games_upstream_url        = "http://192.168.1.63"
 wireguard_address         = "10.88.0.6/24"
 wireguard_peer_public_key = "40vgrCkvZl1xrdx9zBfZ3phT5Tyw7kWY3vOHg8M5PWI="
 wireguard_peer_endpoint   = "99.9.42.196:51820"

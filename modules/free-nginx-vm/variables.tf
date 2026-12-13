@@ -107,6 +107,12 @@ variable "index_html_content" {
   type        = string
 }
 
+variable "games_html_content" {
+  description = "HTML content to deploy to /var/www/html/games.html."
+  type        = string
+  default     = ""
+}
+
 variable "wireguard_private_key" {
   description = "WireGuard private key for this VM (optional; if empty, WireGuard is installed but wg0 is not configured)."
   type        = string
@@ -161,6 +167,18 @@ variable "whit_upstream_url" {
   description = "Upstream URL for Takenworks WHIT reverse-proxied at /whit/ (AWS)."
   type        = string
   default     = "http://3.140.114.96"
+}
+
+variable "doom_upstream_url" {
+  description = "Upstream URL for DOOM Arcade reverse-proxied at /doom/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.64"
+}
+
+variable "games_upstream_url" {
+  description = "Upstream URL for TakenWorks Games Hub reverse-proxied at /games-hub/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.63"
 }
 
 variable "enable_gzip" {

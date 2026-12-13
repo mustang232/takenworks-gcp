@@ -24,6 +24,9 @@ ln -sf /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
 # Deploy static Takenworks Nucleus site
 mkdir -p /var/www/html
 echo "${index_html_b64}" | base64 -d > /var/www/html/index.html
+if [ -n "${games_html_b64}" ]; then
+  echo "${games_html_b64}" | base64 -d > /var/www/html/games.html
+fi
 
 # Validate config and start/reload NGINX
 nginx -t

@@ -75,6 +75,56 @@ server {
     }
 %{ endif ~}
 
+%{ if doom_upstream_url != "" ~}
+    location = /doom {
+        return 301 /doom/;
+    }
+
+    location /doom/ {
+        proxy_pass ${doom_upstream_url}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Accept-Encoding "";
+        proxy_redirect / /doom/;
+        sub_filter_once off;
+        sub_filter_types text/html application/javascript text/javascript;
+        sub_filter 'href="/' 'href="/doom/';
+        sub_filter 'src="/' 'src="/doom/';
+        sub_filter 'fetch("/' 'fetch("/doom/';
+        sub_filter "fetch('/" "fetch('/doom/";
+    }
+%{ endif ~}
+
+%{ if games_upstream_url != "" ~}
+    location = /games-hub {
+        return 301 /games-hub/;
+    }
+
+    location /games-hub/ {
+        proxy_pass ${games_upstream_url}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Accept-Encoding "";
+        proxy_redirect / /games-hub/;
+        sub_filter_once off;
+        sub_filter_types text/html application/javascript text/javascript;
+        sub_filter 'href="/' 'href="/games-hub/';
+        sub_filter 'src="/' 'src="/games-hub/';
+        sub_filter 'fetch("/' 'fetch("/games-hub/';
+        sub_filter "fetch('/" "fetch('/games-hub/";
+    }
+%{ endif ~}
+
 %{ if upstream_proxy_url != "" ~}
     location / {
         proxy_pass ${upstream_proxy_url};

@@ -18,6 +18,8 @@ locals {
     upstream_proxy_url = var.upstream_proxy_url
     city_upstream_url  = var.city_upstream_url
     whit_upstream_url  = var.whit_upstream_url
+    doom_upstream_url  = var.doom_upstream_url
+    games_upstream_url = var.games_upstream_url
     enable_gzip        = var.enable_gzip
   })
 
@@ -33,6 +35,7 @@ locals {
   startup_script = templatefile("${path.module}/templates/startup.sh.tftpl", {
     nginx_site_conf_b64 = base64encode(local.nginx_site_conf)
     index_html_b64      = base64encode(var.index_html_content)
+    games_html_b64      = var.games_html_content != "" ? base64encode(var.games_html_content) : ""
     wg_config_b64       = local.wg_config != "" ? base64encode(local.wg_config) : ""
   })
 }

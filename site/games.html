@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TakenWorks Games · Takenworks Nucleus</title>
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --bg-accent: #eef6ff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --text: #132238;
+      --muted: #4b6079;
+      --border: rgba(19, 34, 56, 0.09);
+      --sky: #0ea5e9;
+      --coral: #ff6b4a;
+      --mint: #10b981;
+      --violet: #7c3aed;
+      --amber: #f59e0b;
+      --shadow: 0 18px 45px rgba(19, 34, 56, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.16), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(255, 107, 74, 0.15), transparent 32%),
+        radial-gradient(circle at 75% 84%, rgba(124, 58, 237, 0.13), transparent 36%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 55%, var(--bg-accent) 100%);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(19, 34, 56, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .back-link:hover {
+      transform: translateX(-3px);
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.12);
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .arcade-logo {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 12px 24px rgba(14, 165, 233, 0.2));
+    }
+
+    .orbit {
+      transform-origin: 60px 60px;
+      animation: spin 16s linear infinite;
+    }
+
+    .float-slow {
+      animation: floatY 3.4s ease-in-out infinite;
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.55; }
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: 0 6px 18px rgba(19, 34, 56, 0.05);
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(120deg, #0f172a 0%, #0284c7 45%, #7c3aed 72%, #ff6b4a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      max-width: 660px;
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 55px rgba(19, 34, 56, 0.12);
+      border-color: rgba(14, 165, 233, 0.35);
+    }
+
+    .card-art {
+      height: 132px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+      overflow: hidden;
+    }
+
+    .art-hub { background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%); }
+    .art-whit { background: linear-gradient(135deg, #fff1eb 0%, #ffe0d6 100%); }
+    .art-city { background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%); }
+    .art-tower { background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%); }
+    .art-doom { background: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 52%, #ede9fe 100%); }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-hub { background: rgba(14, 165, 233, 0.13); color: #0369a1; }
+    .tag-aws { background: rgba(255, 107, 74, 0.13); color: #c2410c; }
+    .tag-city { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    .tag-tower { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
+    .tag-doom { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+
+    .card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.45rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { transform: scale(1.02); filter: brightness(1.04); }
+
+    .btn-hub { background: linear-gradient(135deg, #0ea5e9, #3b82f6); color: #ffffff; }
+    .btn-whit { background: linear-gradient(135deg, #ff6b4a, #f59e0b); color: #ffffff; }
+    .btn-city { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #ffffff; }
+    .btn-tower { background: linear-gradient(135deg, #7c3aed, #0ea5e9); color: #ffffff; }
+    .btn-doom { background: linear-gradient(135deg, #ef4444, #f59e0b); color: #ffffff; }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #0284c7;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="/">&larr; Back to Takenworks Nucleus</a>
+      <div class="badge-pill" style="margin-bottom: 0;">
+        <span class="dot" id="health-dot"></span>
+        <span id="health-text">TakenWorks Arcade · GCP us-central1</span>
+      </div>
+    </nav>
+
+    <header>
+      <svg class="arcade-logo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+        <g class="orbit">
+          <ellipse cx="60" cy="60" rx="44" ry="18" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="104" cy="60" r="5" fill="#FF6B4A"/>
+          <circle cx="16" cy="60" r="5" fill="#10B981"/>
+        </g>
+        <g class="float-slow">
+          <rect x="31" y="42" width="58" height="34" rx="17" fill="url(#padGrad)" stroke="#0F172A" stroke-width="2.5"/>
+          <path d="M45 53V65M39 59H51" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="71" cy="54" r="3" fill="#FDE047"/>
+          <circle cx="78" cy="60" r="3" fill="#34D399"/>
+          <circle cx="64" cy="60" r="3" fill="#FB7185"/>
+          <circle cx="71" cy="66" r="3" fill="#FFFFFF"/>
+        </g>
+        <defs>
+          <linearGradient id="padGrad" x1="31" y1="42" x2="89" y2="76">
+            <stop offset="0%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <h1>TakenWorks Games</h1>
+      <p class="subtitle">
+        Pick a cartridge and jump straight in — party chaos, 3D worlds, tower defense strategy,
+        and retro-bright DOOM action hosted across AWS and the Takenworks homelab.
+      </p>
+    </header>
+
+    <main class="grid">
+      <!-- Card 1: TakenWorks Games Hub -->
+      <article class="card">
+        <div class="card-art art-hub">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <g class="float-slow">
+              <rect x="26" y="24" width="98" height="52" rx="26" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
+              <path d="M50 42V58M42 50H58" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="96" cy="43" r="5" fill="#FF6B4A"/>
+              <circle cx="106" cy="53" r="5" fill="#10B981"/>
+              <circle cx="86" cy="53" r="5" fill="#F59E0B"/>
+              <circle cx="96" cy="63" r="5" fill="#7C3AED"/>
+            </g>
+          </svg>
+        </div>
+        <span class="card-tag tag-hub">Homelab · WireGuard</span>
+        <h2>TakenWorks Games Hub</h2>
+        <p>
+          The central browser arcade &amp; multiplayer sandbox — launch weekend prototypes,
+          mini-games, and shared lobby experiments from one bright hub.
+        </p>
+        <a class="btn btn-hub" href="/games-hub/" target="_blank" rel="noopener">
+          Open Games Hub &rarr;
+        </a>
+      </article>
+
+      <!-- Card 2: TakenWorks W.H.I.T. -->
+      <article class="card">
+        <div class="card-art art-whit">
+          <svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">
+            <g class="float-slow">
+              <rect x="16" y="18" width="74" height="52" rx="14" fill="#FFFFFF" stroke="#FB923C" stroke-width="3"/>
+              <path d="M36 70L28 84L48 70" fill="#FFFFFF" stroke="#FB923C" stroke-width="3" stroke-linejoin="round"/>
+              <text x="53" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#EA580C">?!?</text>
+            </g>
+            <circle cx="108" cy="34" r="16" fill="#FF6B4A"/>
+            <path d="M102 34H114M108 28V40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="106" cy="70" r="10" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-aws">AWS · us-east-2</span>
+        <h2>TakenWorks W.H.I.T.</h2>
+        <p>
+          <em>What the Hell Is That?</em> — a fast, chaotic multiplayer WikiHow comedy party game
+          with Classic, Real Answers, Fill in the Blank, Time Limit Rush, and Endless Party modes.
+        </p>
+        <a class="btn btn-whit" href="/whit/" target="_blank" rel="noopener">
+          Launch W.H.I.T. &rarr;
+        </a>
+      </article>
+
+      <!-- Card 3: TakenWorks City -->
+      <article class="card">
+        <div class="card-art art-city">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <rect x="20" y="42" width="24" height="44" rx="4" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+            <rect x="48" y="20" width="30" height="66" rx="4" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
+            <rect x="82" y="34" width="26" height="52" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+            <rect x="112" y="50" width="20" height="36" rx="4" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+            <rect x="56" y="30" width="6" height="6" rx="1" fill="#0EA5E9"/>
+            <rect x="66" y="30" width="6" height="6" rx="1" fill="#0EA5E9"/>
+            <rect x="56" y="42" width="6" height="6" rx="1" fill="#10B981"/>
+            <rect x="66" y="42" width="6" height="6" rx="1" fill="#10B981"/>
+            <circle class="pulse-glow" cx="122" cy="24" r="10" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-city">Homelab · WireGuard</span>
+        <h2>TakenWorks City</h2>
+        <p>
+          Interactive 3D TakenWorks City — explore districts, walk into buildings (including the
+          W.H.I.T. Party Dome), and interact in real time over the WireGuard tunnel.
+        </p>
+        <a class="btn btn-city" href="/city/" target="_blank" rel="noopener">
+          Enter City &rarr;
+        </a>
+      </article>
+
+      <!-- Card 4: TakenWorks Tower Defense -->
+      <article class="card">
+        <div class="card-art art-tower">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <path d="M18 76H132" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+            <rect x="48" y="30" width="36" height="46" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
+            <path d="M44 30V20H54V26H62V20H70V26H78V20H88V30Z" fill="#7C3AED"/>
+            <rect x="61" y="52" width="10" height="24" rx="5" fill="#0EA5E9"/>
+            <circle class="pulse-glow" cx="106" cy="34" r="10" fill="#FF6B4A"/>
+            <path d="M84 42L96 36" stroke="#F59E0B" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <circle cx="124" cy="64" r="7" fill="#10B981"/>
+            <circle cx="30" cy="64" r="7" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-tower">Strategy · Games Hub</span>
+        <h2>TakenWorks Tower Defense</h2>
+        <p>
+          Build turrets, upgrade your perimeter, and hold the line against waves of incoming creeps
+          in our browser-based tactical tower defense challenge.
+        </p>
+        <a class="btn btn-tower" href="/games-hub/tower-defense/" target="_blank" rel="noopener">
+          Play Tower Defense &rarr;
+        </a>
+      </article>
+
+      <!-- Card 5: DOOM Arcade -->
+      <article class="card">
+        <div class="card-art art-doom">
+          <svg width="160" height="104" viewBox="0 0 160 104" fill="none" aria-hidden="true">
+            <!-- Retro-bright arcade cabinet + CRT visor -->
+            <path d="M44 16H116L124 38V90H36V38L44 16Z" fill="#FFFFFF" stroke="#EF4444" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Marquee banner -->
+            <rect x="48" y="20" width="64" height="14" rx="4" fill="url(#doomMarquee)"/>
+            <text x="80" y="30.5" text-anchor="middle" font-size="9.5" font-weight="900" letter-spacing="1.5" fill="#FFFFFF">DOOM</text>
+            <!-- Bright CRT Screen -->
+            <rect x="46" y="38" width="68" height="34" rx="6" fill="#1E1B4B" stroke="#F59E0B" stroke-width="2.5"/>
+            <!-- Pixel cyber-visor / fireball burst inside CRT -->
+            <path class="pulse-glow" d="M54 64L66 48L74 56L84 44L96 58L106 64H54Z" fill="#FF6B4A"/>
+            <circle cx="96" cy="47" r="4.5" fill="#FDE047"/>
+            <path d="M50 45H110M50 53H110M50 61H110" stroke="#7C3AED" stroke-opacity="0.35" stroke-width="1"/>
+            <!-- Arcade deck joystick & buttons -->
+            <rect x="42" y="74" width="76" height="12" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+            <line x1="58" y1="79" x2="58" y2="71" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="58" cy="70" r="3.5" fill="#EF4444"/>
+            <circle cx="88" cy="80" r="3" fill="#0EA5E9"/>
+            <circle cx="98" cy="79" r="3" fill="#10B981"/>
+            <circle cx="107" cy="81" r="3" fill="#7C3AED"/>
+            <!-- Floating retro stars -->
+            <circle class="float-slow" cx="22" cy="34" r="5" fill="#F59E0B"/>
+            <circle class="float-slow" cx="138" cy="42" r="6" fill="#0EA5E9"/>
+            <defs>
+              <linearGradient id="doomMarquee" x1="48" y1="20" x2="112" y2="34">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="50%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="card-tag tag-doom">Retro Arcade · WireGuard</span>
+        <h2>DOOM Arcade</h2>
+        <p>
+          Rip and tear in the browser! Classic retro-bright DOOM arcade action streamed straight
+          through the Takenworks WireGuard tunnel.
+        </p>
+        <a class="btn btn-doom" href="/doom/" target="_blank" rel="noopener">
+          Play DOOM &rarr;
+        </a>
+      </article>
+    </main>
+
+    <footer>
+      <a href="/">&larr; Back to Takenworks Nucleus</a> · Served by NGINX on GCP Always Free (<code>e2-micro</code> · <code>us-central1</code>) · Connected via WireGuard
+    </footer>
+  </div>
+
+  <script>
+    fetch('/healthz').then(r => {
+      if (r.ok) {
+        document.getElementById('health-text').textContent = 'TakenWorks Arcade · Online';
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
