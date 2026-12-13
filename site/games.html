@@ -209,11 +209,12 @@
       margin-bottom: 0.75rem;
     }
 
-    .tag-hub { background: rgba(14, 165, 233, 0.13); color: #0369a1; }
+    .tag-rpg { background: rgba(14, 165, 233, 0.13); color: #0369a1; }
     .tag-aws { background: rgba(255, 107, 74, 0.13); color: #c2410c; }
     .tag-city { background: rgba(16, 185, 129, 0.14); color: #047857; }
     .tag-tower { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
     .tag-doom { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+    .tag-forge { background: rgba(245, 158, 11, 0.14); color: #b45309; }
 
     .card h2 {
       margin: 0 0 0.6rem;
@@ -246,11 +247,12 @@
 
     .btn:hover { transform: scale(1.02); filter: brightness(1.04); }
 
-    .btn-hub { background: linear-gradient(135deg, #0ea5e9, #3b82f6); color: #ffffff; }
+    .btn-rpg { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #ffffff; }
     .btn-whit { background: linear-gradient(135deg, #ff6b4a, #f59e0b); color: #ffffff; }
     .btn-city { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #ffffff; }
     .btn-tower { background: linear-gradient(135deg, #7c3aed, #0ea5e9); color: #ffffff; }
     .btn-doom { background: linear-gradient(135deg, #ef4444, #f59e0b); color: #ffffff; }
+    .btn-forge { background: linear-gradient(135deg, #f59e0b, #10b981); color: #ffffff; }
 
     footer {
       margin-top: 3.5rem;
@@ -310,28 +312,27 @@
     </header>
 
     <main class="grid">
-      <!-- Card 1: TakenWorks Games Hub -->
+      <!-- Card 1: Unassisted S (RPG) -->
       <article class="card">
         <div class="card-art art-hub">
           <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
             <g class="float-slow">
-              <rect x="26" y="24" width="98" height="52" rx="26" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
-              <path d="M50 42V58M42 50H58" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="96" cy="43" r="5" fill="#FF6B4A"/>
-              <circle cx="106" cy="53" r="5" fill="#10B981"/>
-              <circle cx="86" cy="53" r="5" fill="#F59E0B"/>
-              <circle cx="96" cy="63" r="5" fill="#7C3AED"/>
+              <path d="M75 18L104 30V54C104 71 91 82 75 88C59 82 46 71 46 54V30L75 18Z" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M75 28L94 36V53C94 65 85 73 75 78C65 73 56 65 56 53V36L75 28Z" fill="#E0F2FE"/>
+              <path d="M62 66L88 38M82 36L90 36L90 44" stroke="#6366F1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="118" cy="30" r="6" fill="#F59E0B"/>
+              <circle cx="32" cy="68" r="5" fill="#10B981"/>
             </g>
           </svg>
         </div>
-        <span class="card-tag tag-hub">Homelab · WireGuard</span>
-        <h2>TakenWorks Games Hub</h2>
+        <span class="card-tag tag-rpg">RPG · WireGuard</span>
+        <h2>Unassisted S</h2>
         <p>
-          The central browser arcade &amp; multiplayer sandbox — launch weekend prototypes,
-          mini-games, and shared lobby experiments from one bright hub.
+          Explore an atmospheric browser RPG adventure with persistent saves, character progression,
+          and custom encounters backed by PostgreSQL on <code>nomad3</code>.
         </p>
-        <a class="btn btn-hub" href="/games-hub/" target="_blank" rel="noopener">
-          Open Games Hub &rarr;
+        <a class="btn btn-rpg" href="/games-hub/rpg_intro.html" target="_blank" rel="noopener">
+          Play Unassisted S &rarr;
         </a>
       </article>
 
@@ -453,6 +454,28 @@
         </p>
         <a class="btn btn-doom" href="/doom/" target="_blank" rel="noopener">
           Play DOOM &rarr;
+        </a>
+      </article>
+
+      <!-- Card 6: Map Forge & Generator -->
+      <article class="card">
+        <div class="card-art art-city">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <rect x="24" y="22" width="102" height="56" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+            <path d="M24 40H126M24 58H126M58 22V78M92 22V78" stroke="#CBD5E1" stroke-width="2"/>
+            <circle cx="41" cy="31" r="5" fill="#10B981"/>
+            <circle cx="75" cy="49" r="5" fill="#0EA5E9"/>
+            <circle cx="109" cy="67" r="5" fill="#FF6B4A"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-forge">Creator · WireGuard</span>
+        <h2>Map Forge</h2>
+        <p>
+          Design, test, and save custom Tower Defense maps directly into the live PostgreSQL
+          database alongside the 8 built-in stages.
+        </p>
+        <a class="btn btn-forge" href="/games-hub/map_forge.html" target="_blank" rel="noopener">
+          Open Map Forge &rarr;
         </a>
       </article>
     </main>
