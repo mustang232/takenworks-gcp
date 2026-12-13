@@ -35,6 +35,10 @@ module "free_nginx_vm" {
   doom_upstream_url         = var.doom_upstream_url
   games_upstream_url        = var.games_upstream_url
   books_upstream_url        = var.books_upstream_url
+  openarena_upstream_url    = var.openarena_upstream_url
+  opencity_upstream_url     = var.opencity_upstream_url
+  openttd_upstream_url      = var.openttd_upstream_url
+  ufoai_upstream_url        = var.ufoai_upstream_url
   wireguard_private_key     = var.wireguard_private_key
   wireguard_preshared_key   = var.wireguard_preshared_key
   wireguard_address         = var.wireguard_address

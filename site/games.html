@@ -196,6 +196,10 @@
     .art-city { background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%); }
     .art-tower { background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%); }
     .art-doom { background: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 52%, #ede9fe 100%); }
+    .art-openarena { background: linear-gradient(135deg, #fee2e2 0%, #ffedd5 55%, #e0f2fe 100%); }
+    .art-opencity { background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 55%, #dbeafe 100%); }
+    .art-openttd { background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 55%, #d1fae5 100%); }
+    .art-ufoai { background: linear-gradient(135deg, #ede9fe 0%, #cffafe 55%, #dcfce7 100%); }
 
     .card-tag {
       display: inline-block;
@@ -215,6 +219,10 @@
     .tag-tower { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
     .tag-doom { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
     .tag-forge { background: rgba(245, 158, 11, 0.14); color: #b45309; }
+    .tag-openarena { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+    .tag-opencity { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    .tag-openttd { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+    .tag-ufoai { background: rgba(124, 58, 237, 0.13); color: #6d28d9; }
 
     .card h2 {
       margin: 0 0 0.6rem;
@@ -253,6 +261,10 @@
     .btn-tower { background: linear-gradient(135deg, #7c3aed, #0ea5e9); color: #ffffff; }
     .btn-doom { background: linear-gradient(135deg, #ef4444, #f59e0b); color: #ffffff; }
     .btn-forge { background: linear-gradient(135deg, #f59e0b, #10b981); color: #ffffff; }
+    .btn-openarena { background: linear-gradient(135deg, #ef4444, #f97316); color: #ffffff; }
+    .btn-opencity { background: linear-gradient(135deg, #10b981, #06b6d4); color: #ffffff; }
+    .btn-openttd { background: linear-gradient(135deg, #f59e0b, #0ea5e9); color: #ffffff; }
+    .btn-ufoai { background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #ffffff; }
 
     footer {
       margin-top: 3.5rem;
@@ -476,6 +488,114 @@
         </p>
         <a class="btn btn-forge" href="/games-hub/map_forge.html" target="_blank" rel="noopener">
           Open Map Forge &rarr;
+        </a>
+      </article>
+
+      <!-- Card 7: OpenArena -->
+      <article class="card">
+        <div class="card-art art-openarena">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <circle cx="75" cy="50" r="34" fill="#FFFFFF" stroke="#EF4444" stroke-width="3"/>
+            <circle cx="75" cy="50" r="22" fill="#FFF7ED" stroke="#F97316" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle class="pulse-glow" cx="75" cy="50" r="8" fill="#EF4444"/>
+            <path d="M75 10V26M75 74V90M35 50H51M99 50H115" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="float-slow" d="M26 24L36 30L30 40L20 34Z" fill="#F59E0B"/>
+            <circle class="float-slow" cx="124" cy="72" r="6" fill="#0EA5E9"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-openarena">Arena FPS · WireGuard</span>
+        <h2>OpenArena</h2>
+        <p>
+          Fast-paced classic arena shooter streamed over noVNC — rocket jumps, railguns, and
+          pure quake-style reflex combat in your browser.
+        </p>
+        <a class="btn btn-openarena" href="/openarena/" target="_blank" rel="noopener">
+          Play OpenArena &rarr;
+        </a>
+      </article>
+
+      <!-- Card 8: OpenCity -->
+      <article class="card">
+        <div class="card-art art-opencity">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <rect x="18" y="68" width="114" height="14" rx="7" fill="#10B981" fill-opacity="0.22"/>
+            <rect x="28" y="42" width="22" height="32" rx="4" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+            <rect x="56" y="24" width="26" height="50" rx="4" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
+            <rect x="88" y="36" width="24" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+            <rect x="63" y="33" width="5" height="5" rx="1" fill="#0EA5E9"/>
+            <rect x="71" y="33" width="5" height="5" rx="1" fill="#0EA5E9"/>
+            <rect x="63" y="43" width="5" height="5" rx="1" fill="#10B981"/>
+            <rect x="71" y="43" width="5" height="5" rx="1" fill="#10B981"/>
+            <path d="M118 74V34M118 34H132" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <circle class="pulse-glow" cx="126" cy="22" r="8" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-opencity">City Builder · WireGuard</span>
+        <h2>OpenCity</h2>
+        <p>
+          Zone residential, commercial, and industrial districts, wire up power grids, and grow a
+          thriving 3D metropolis streamed live via WireGuard.
+        </p>
+        <a class="btn btn-opencity" href="/opencity/" target="_blank" rel="noopener">
+          Play OpenCity &rarr;
+        </a>
+      </article>
+
+      <!-- Card 9: OpenTTD -->
+      <article class="card">
+        <div class="card-art art-openttd">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <path d="M16 74H134" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M24 78H126" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6"/>
+            <g class="float-slow">
+              <rect x="30" y="38" width="58" height="28" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+              <rect x="88" y="44" width="28" height="22" rx="6" fill="#0EA5E9"/>
+              <rect x="94" y="49" width="12" height="9" rx="2" fill="#E0F2FE"/>
+              <rect x="40" y="28" width="10" height="10" rx="2" fill="#EF4444"/>
+              <circle cx="44" cy="69" r="6" fill="#0F172A"/>
+              <circle cx="68" cy="69" r="6" fill="#0F172A"/>
+              <circle cx="102" cy="69" r="6" fill="#0F172A"/>
+              <circle class="pulse-glow" cx="45" cy="20" r="5" fill="#CBD5E1"/>
+              <circle class="pulse-glow" cx="55" cy="14" r="4" fill="#E2E8F0"/>
+            </g>
+          </svg>
+        </div>
+        <span class="card-tag tag-openttd">Transport Tycoon · WireGuard</span>
+        <h2>OpenTTD</h2>
+        <p>
+          Build sprawling rail networks, highways, shipping lanes, and airports to connect booming
+          towns and industries in the classic transport sim.
+        </p>
+        <a class="btn btn-openttd" href="/openttd/" target="_blank" rel="noopener">
+          Play OpenTTD &rarr;
+        </a>
+      </article>
+
+      <!-- Card 10: UFO: Alien Invasion -->
+      <article class="card">
+        <div class="card-art art-ufoai">
+          <svg width="150" height="100" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+            <path class="pulse-glow" d="M58 52L42 84H108L92 52Z" fill="#06B6D4" fill-opacity="0.18"/>
+            <g class="float-slow">
+              <ellipse cx="75" cy="44" rx="20" ry="13" fill="#CFFAFE" stroke="#7C3AED" stroke-width="3"/>
+              <ellipse cx="75" cy="50" rx="40" ry="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
+              <circle cx="51" cy="50" r="3.5" fill="#10B981"/>
+              <circle cx="67" cy="53" r="3.5" fill="#F59E0B"/>
+              <circle cx="83" cy="53" r="3.5" fill="#F59E0B"/>
+              <circle cx="99" cy="50" r="3.5" fill="#10B981"/>
+            </g>
+            <circle cx="26" cy="26" r="4" fill="#7C3AED"/>
+            <circle cx="126" cy="28" r="5" fill="#10B981"/>
+          </svg>
+        </div>
+        <span class="card-tag tag-ufoai">Tactical Sci-Fi · WireGuard</span>
+        <h2>UFO: Alien Invasion</h2>
+        <p>
+          Command PHALANX squads in turn-based tactical combat, intercept UFOs, and research alien
+          tech to defend Earth — streamed live over noVNC.
+        </p>
+        <a class="btn btn-ufoai" href="/ufoai/" target="_blank" rel="noopener">
+          Play UFO: AI &rarr;
         </a>
       </article>
     </main>

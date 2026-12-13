@@ -150,6 +150,114 @@ server {
     }
 %{ endif ~}
 
+%{ if openarena_upstream_url != "" ~}
+    location = /openarena {
+        return 301 /openarena/;
+    }
+
+    location /openarena/ {
+        proxy_pass ${openarena_upstream_url}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Accept-Encoding "";
+        proxy_redirect / /openarena/;
+        sub_filter_once off;
+        sub_filter_types text/html application/javascript text/javascript;
+        sub_filter 'href="/' 'href="/openarena/';
+        sub_filter 'src="/' 'src="/openarena/';
+        sub_filter 'fetch("/' 'fetch("/openarena/';
+        sub_filter "fetch('/" "fetch('/openarena/";
+    }
+%{ endif ~}
+
+%{ if opencity_upstream_url != "" ~}
+    location = /opencity {
+        return 301 /opencity/;
+    }
+
+    location /opencity/ {
+        proxy_pass ${opencity_upstream_url}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Accept-Encoding "";
+        proxy_redirect / /opencity/;
+        sub_filter_once off;
+        sub_filter_types text/html application/javascript text/javascript;
+        sub_filter 'href="/' 'href="/opencity/';
+        sub_filter 'src="/' 'src="/opencity/';
+        sub_filter 'fetch("/' 'fetch("/opencity/';
+        sub_filter "fetch('/" "fetch('/opencity/";
+    }
+%{ endif ~}
+
+%{ if openttd_upstream_url != "" ~}
+    location = /openttd {
+        return 301 /openttd/;
+    }
+
+    location /openttd/ {
+        proxy_pass ${openttd_upstream_url}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Accept-Encoding "";
+        proxy_redirect / /openttd/;
+        sub_filter_once off;
+        sub_filter_types text/html application/javascript text/javascript;
+        sub_filter 'href="/' 'href="/openttd/';
+        sub_filter 'src="/' 'src="/openttd/';
+        sub_filter 'fetch("/' 'fetch("/openttd/';
+        sub_filter "fetch('/" "fetch('/openttd/";
+    }
+%{ endif ~}
+
+%{ if ufoai_upstream_url != "" ~}
+    location = /ufoai {
+        return 301 /ufoai/;
+    }
+
+    location /ufoai/ {
+        proxy_pass ${ufoai_upstream_url}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Accept-Encoding "";
+        proxy_redirect / /ufoai/;
+        sub_filter_once off;
+        sub_filter_types text/html application/javascript text/javascript;
+        sub_filter 'href="/' 'href="/ufoai/';
+        sub_filter 'src="/' 'src="/ufoai/';
+        sub_filter 'fetch("/' 'fetch("/ufoai/';
+        sub_filter "fetch('/" "fetch('/ufoai/";
+    }
+%{ endif ~}
+
 %{ if upstream_proxy_url != "" ~}
     location / {
         proxy_pass ${upstream_proxy_url};

@@ -187,6 +187,30 @@ variable "books_upstream_url" {
   default     = "http://192.168.1.65"
 }
 
+variable "openarena_upstream_url" {
+  description = "Upstream URL for OpenArena reverse-proxied at /openarena/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.66"
+}
+
+variable "opencity_upstream_url" {
+  description = "Upstream URL for OpenCity reverse-proxied at /opencity/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.67"
+}
+
+variable "openttd_upstream_url" {
+  description = "Upstream URL for OpenTTD reverse-proxied at /openttd/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.68"
+}
+
+variable "ufoai_upstream_url" {
+  description = "Upstream URL for UFO: Alien Invasion reverse-proxied at /ufoai/ (over WireGuard)."
+  type        = string
+  default     = "http://192.168.1.69"
+}
+
 variable "enable_gzip" {
   description = "Enable gzip compression in NGINX."
   type        = bool

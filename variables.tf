@@ -93,6 +93,30 @@ variable "books_upstream_url" {
   default     = "http://192.168.1.65"
 }
 
+variable "openarena_upstream_url" {
+  description = "Upstream URL for OpenArena reverse-proxied at /openarena/."
+  type        = string
+  default     = "http://192.168.1.66"
+}
+
+variable "opencity_upstream_url" {
+  description = "Upstream URL for OpenCity reverse-proxied at /opencity/."
+  type        = string
+  default     = "http://192.168.1.67"
+}
+
+variable "openttd_upstream_url" {
+  description = "Upstream URL for OpenTTD reverse-proxied at /openttd/."
+  type        = string
+  default     = "http://192.168.1.68"
+}
+
+variable "ufoai_upstream_url" {
+  description = "Upstream URL for UFO: Alien Invasion reverse-proxied at /ufoai/."
+  type        = string
+  default     = "http://192.168.1.69"
+}
+
 variable "wireguard_private_key" {
   description = "WireGuard private key for this VM."
   type        = string
