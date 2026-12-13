@@ -13,19 +13,25 @@ locals {
   # Derive region from zone (e.g., "us-central1-a" -> "us-central1")
   region = join("-", slice(split("-", var.zone), 0, 2))
 
+  # Uniform reverse-proxy routing table for Takenworks services & games
+  raw_proxy_routes = [
+    { path = "city", upstream = var.city_upstream_url, host_header = "$host", rewrite_html = true, websocket_long_lived = false },
+    { path = "whit", upstream = var.whit_upstream_url, host_header = "$proxy_host", rewrite_html = true, websocket_long_lived = false },
+    { path = "doom", upstream = var.doom_upstream_url, host_header = "$host", rewrite_html = true, websocket_long_lived = false },
+    { path = "games-hub", upstream = var.games_upstream_url, host_header = "$host", rewrite_html = true, websocket_long_lived = false },
+    { path = "books", upstream = var.books_upstream_url, host_header = "$host", rewrite_html = true, websocket_long_lived = false },
+    { path = "openarena", upstream = var.openarena_upstream_url, host_header = "$host", rewrite_html = false, websocket_long_lived = true },
+    { path = "opencity", upstream = var.opencity_upstream_url, host_header = "$host", rewrite_html = false, websocket_long_lived = true },
+    { path = "openttd", upstream = var.openttd_upstream_url, host_header = "$host", rewrite_html = false, websocket_long_lived = true },
+    { path = "ufoai", upstream = var.ufoai_upstream_url, host_header = "$host", rewrite_html = false, websocket_long_lived = true },
+  ]
+  proxy_routes = [for r in local.raw_proxy_routes : r if r.upstream != ""]
+
   nginx_site_conf = templatefile("${path.module}/templates/nginx-site.conf.tftpl", {
-    server_name            = var.server_name
-    upstream_proxy_url     = var.upstream_proxy_url
-    city_upstream_url      = var.city_upstream_url
-    whit_upstream_url      = var.whit_upstream_url
-    doom_upstream_url      = var.doom_upstream_url
-    games_upstream_url     = var.games_upstream_url
-    books_upstream_url     = var.books_upstream_url
-    openarena_upstream_url = var.openarena_upstream_url
-    opencity_upstream_url  = var.opencity_upstream_url
-    openttd_upstream_url   = var.openttd_upstream_url
-    ufoai_upstream_url     = var.ufoai_upstream_url
-    enable_gzip            = var.enable_gzip
+    server_name        = var.server_name
+    upstream_proxy_url = var.upstream_proxy_url
+    proxy_routes       = local.proxy_routes
+    enable_gzip        = var.enable_gzip
   })
 
   wg_config = var.wireguard_private_key != "" && var.wireguard_peer_public_key != "" && var.wireguard_peer_endpoint != "" ? templatefile("${path.module}/templates/wg0.conf.tftpl", {
